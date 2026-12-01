@@ -8,7 +8,6 @@ try{let s=JSON.parse(localStorage.getItem('bbLayout'));if(s){x.value=s.x;y.value
 [x,y,w].forEach(el=>el.addEventListener('input',apply));
 move.onclick=()=>{enabled=!enabled;btn.classList.toggle('editing',enabled);move.textContent=enabled?'Mover: ligado':'Mover: desligado'};
 
-['pointerup','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>drag=false));
 btn.onclick=()=>{if(!enabled)alert('O Battle Blood ainda está em desenvolvimento!')};
 document.querySelector('#reset').onclick=()=>{x.value=50;y.value=51.5;w.value=14;apply()};
 document.querySelector('#hide').onclick=()=>{panel.style.display='none';document.querySelector('#reopen').style.display='block'};
