@@ -7,8 +7,7 @@ function apply(){btn.style.left=x.value+'%';btn.style.top=y.value+'%';btn.style.
 try{let s=JSON.parse(localStorage.getItem('bbLayout'));if(s){x.value=s.x;y.value=s.y;w.value=s.w}}catch(e){}apply();
 [x,y,w].forEach(el=>el.addEventListener('input',apply));
 move.onclick=()=>{enabled=!enabled;btn.classList.toggle('editing',enabled);move.textContent=enabled?'Mover: ligado':'Mover: desligado'};
-btn.addEventListener('pointerdown',e=>{if(!enabled)return;e.preventDefault();drag=true;btn.setPointerCapture(e.pointerId)});
-btn.addEventListener('pointermove',e=>{let b=btn.getBoundingClientRect();btn.style.setProperty('--mx',((e.clientX-b.left)/b.width*100)+'%');btn.style.setProperty('--my',((e.clientY-b.top)/b.height*100)+'%');if(!drag)return;let r=stage.getBoundingClientRect();x.value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));y.value=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));apply()});
+
 ['pointerup','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>drag=false));
 btn.onclick=()=>{if(!enabled)alert('O Battle Blood ainda está em desenvolvimento!')};
 document.querySelector('#reset').onclick=()=>{x.value=50;y.value=51.5;w.value=14;apply()};
